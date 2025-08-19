@@ -296,9 +296,14 @@ void DeleteMode(){
 }
 
 void PulseMode(){    
-    lastMenuActivity = millis();
-    while(1){
-    showTime(0,pulse,0);
+  lastMenuActivity = millis();
+  while(1){
+    buffDis[0] = ' ' ;
+    buffDis[1] = ' ' ;
+    buffDis[2] = '0' + pulse/10;
+    buffDis[3] = '0' + pulse%10;
+    buffShowDot[0] = 0;buffShowDot[1] = 0;buffShowDot[2] = 0;buffShowDot[3] = 0;
+    disPlay = 1;
     while(digitalRead(BUp)==1 && digitalRead(BDown)==1 && digitalRead(BEnter)==1 && digitalRead(BMenu)==1){
       if(millis() - lastMenuActivity > 60000){MENU = 0;return;}
     }
@@ -465,10 +470,9 @@ void beepTask(void *pv) {
   while (true) {
     if ((digitalRead(BEnter)==0) || (digitalRead(BMenu)==0) || (digitalRead(BUp)==0) || (digitalRead(BDown)==0) || digitalRead(BFeed) == 0 ) {
       digitalWrite(soundPin,HIGH);
-      while((digitalRead(BEnter)==0) || (digitalRead(BMenu)==0) || (digitalRead(BUp)==0) || (digitalRead(BDown)==0) || digitalRead(BFeed) == 0 )
-       vTaskDelay(100 / portTICK_PERIOD_MS);
-      digitalWrite(soundPin,LOW);
       vTaskDelay(100 / portTICK_PERIOD_MS);
+      digitalWrite(soundPin,LOW);
+      while((digitalRead(BEnter)==0) || (digitalRead(BMenu)==0) || (digitalRead(BUp)==0) || (digitalRead(BDown)==0) || digitalRead(BFeed) == 0 ) vTaskDelay(100 / portTICK_PERIOD_MS);
     }
   }
 }
