@@ -1,10 +1,10 @@
-#include <WiFi.h>
-#include "RTClib.h"
-#include <Adafruit_GFX.h>
-#include <Adafruit_LEDBackpack.h>
-#include "time.h"
-#include <EEPROM.h>
-#include "esp_task_wdt.h"
+#include <WiFi.h>  //esp32 3.3.0
+#include "RTClib.h"  //RTClib 2.1.4
+#include <Adafruit_GFX.h>  //Adafruit_GFX 1.12.1
+#include <Adafruit_LEDBackpack.h> //Adafruit LED Backpack 1.5.1
+#include "time.h"  //esp32 5.5
+#include <EEPROM.h> //esp32 3.3.0
+#include "esp_task_wdt.h" //esp32 5.5
 
 #define EEPROM_SIZE 64
 #define BMenu       36
